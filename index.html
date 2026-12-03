@@ -162,6 +162,7 @@ input:focus{border-color:var(--ink);outline:0}
 <script>
 /* ===== À MODIFIER ===== */
 const CONFIG = {
+  supabase: { url: "", anonKey: "" },  // optionnel : URL du projet et clé PUBLIQUE (anon). Jamais la clé service_role.
   whatsapp: "225XXXXXXXXXX",          // numéro de la boutique, format international sans + (ex. 2250700000000)
   dropDate: null,                      // ex. "2026-12-20T18:00:00+00:00" ; null = « Date à annoncer » (n'invente pas de date)
   dropLabel: "Drop 01",
@@ -213,6 +214,20 @@ const timer = $("#timer");
   })();
 })();
 
+
+/* Enregistrement de la commande (Supabase, insertion seule). N'empêche jamais la commande WhatsApp. */
+function saveOrder(order){
+  const { url, anonKey } = CONFIG.supabase || {};
+  if (!url || !anonKey) return;
+  try {
+    fetch(url.replace(/\/$/, "") + "/rest/v1/orders", {
+      method: "POST", keepalive: true,
+      headers: { "Content-Type": "application/json", apikey: anonKey, Authorization: "Bearer " + anonKey, Prefer: "return=minimal" },
+      body: JSON.stringify(Object.assign({ paiement: "livraison" }, order))
+    }).catch(() => {});
+  } catch (e) {}
+}
+
 /* Fiche de commande */
 const sheet = $("#sheet"), form = $("#order"), err = $("#err"), done = $("#done");
 list.addEventListener("click", e => {
@@ -246,7 +261,7 @@ form.addEventListener("submit", e => {
     "Livraison : " + ville + ", " + repere,
     "Paiement : à la livraison"
   ].join("\n");
-  /* Étape suivante : enregistrer aussi la commande dans Supabase (table orders, clé publique, RLS insertion seule). */
+  saveOrder({ prenom, telephone: tel, ville, repere, piece: p.name, taille, prix_fcfa: p.price });
   window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
   form.style.display = "none";
   done.style.display = "block";
