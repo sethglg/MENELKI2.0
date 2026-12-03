@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menelki — Drop 01</title>
+<meta name="description" content="Streetwear et tendances. Pièces limitées, un rendez-vous à chaque drop.">
+<meta property="og:title" content="Menelki — Drop 01">
+<meta property="og:description" content="Pièces limitées. Reviens au prochain drop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F2EE; --ink:#0A0A0B; --accent:#D4FF3A; --on-accent:#0A0A0B;
+  --muted:color-mix(in srgb,var(--ink) 58%,transparent);
+  --line:color-mix(in srgb,var(--ink) 16%,transparent);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --display:"Archivo","Arial Black",Impact,sans-serif;
+  --text:"Inter Tight",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--text);transition:background .4s var(--ease),color .4s var(--ease)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.muted{color:var(--muted)}
+.wrap{padding:0 20px;max-width:1100px;margin:0 auto}
+
+/* barre du haut */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px}
+.logo{font:800 20px/1 var(--display);font-stretch:125%;letter-spacing:-.02em;text-decoration:none}
+
+/* hero */
+.hero{min-height:calc(100svh - 56px);display:grid;grid-template-rows:auto 1fr auto;padding:20px 0 28px}
+.hero-top{display:flex;justify-content:space-between}
+h1{font:800 clamp(64px,22vw,220px)/.82 var(--display);font-stretch:125%;letter-spacing:-.045em;text-transform:uppercase}
+h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .line>span{display:block;transform:translateY(105%);animation:rise .6s var(--ease) forwards}
+h1 .line:nth-child(2)>span{animation-delay:90ms}
+@keyframes rise{to{transform:none}}
+.stage{display:grid;place-items:center;align-content:center;gap:14px;padding:28px 0}
+.slot{width:min(66vw,420px);aspect-ratio:1;border:1px dashed var(--line);display:grid;place-items:center;text-align:center;padding:16px;animation:float 6s ease-in-out infinite}
+.slot img{width:100%;height:100%;object-fit:contain}
+.shadow{width:42%;height:16px;border-radius:50%;background:var(--ink);opacity:.18;filter:blur(14px);animation:shadow 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes shadow{50%{transform:scale(.8);opacity:.1}}
+.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:16px}
+.timer{font:400 clamp(22px,6vw,34px)/1 var(--mono);letter-spacing:-.02em}
+.down{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid var(--ink)}
+
+/* produits */
+.piece{border-top:1px solid var(--line);padding:36px 0 44px;display:grid;gap:18px}
+.piece .slot{width:100%;max-width:520px;animation:none;justify-self:center}
+.piece h2{font:800 clamp(40px,12vw,96px)/.9 var(--display);font-stretch:125%;letter-spacing:-.04em;text-transform:uppercase}
+.meta{display:flex;justify-content:space-between}
+.btn{min-height:52px;padding:0 28px;border:1px solid var(--ink);background:var(--accent);color:var(--on-accent);font:700 16px var(--text);width:100%;max-width:520px;transition:transform .2s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.5}
+@media(min-width:760px){.piece{grid-template-columns:1fr 1fr;align-items:center;gap:40px}.piece .info{display:grid;gap:18px}.btn{width:auto}}
+
+/* réassurance et marque */
+.assure{border-top:1px solid var(--line);padding:28px 0;display:grid;gap:8px}
+.brand{padding:72px 0;max-width:720px}
+.brand p{font:800 clamp(30px,8vw,56px)/1 var(--display);font-stretch:112%;letter-spacing:-.035em}
+.share{background:none;border:0;border-bottom:1px solid var(--ink);min-height:44px;margin-top:20px;padding:0}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* fiche de commande */
+dialog{border:0;background:var(--bg);color:var(--ink);width:100%;max-width:520px;margin:auto auto 0;padding:24px 20px 28px;max-height:92svh;overflow:auto}
+@media(min-width:760px){dialog{margin:auto}}
+dialog::backdrop{background:rgba(10,10,11,.35)}
+dialog[open]{animation:sheet .35s var(--ease)}
+@keyframes sheet{from{transform:translateY(24px);opacity:0}}
+.sheet-head{display:flex;justify-content:space-between;align-items:start;margin-bottom:18px}
+.sheet-head h3{font:800 28px/1 var(--display);font-stretch:125%;letter-spacing:-.03em;text-transform:uppercase}
+.close{background:none;border:0;min-width:44px;min-height:44px}
+label{display:grid;gap:6px;margin-bottom:14px}
+input[type=text],input[type=tel]{background:transparent;border:1px solid var(--line);color:var(--ink);font:inherit;font-size:16px;min-height:48px;padding:0 12px;border-radius:0}
+input:focus{border-color:var(--ink);outline:0}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.sizes label{margin:0;display:block}
+.sizes input{position:absolute;opacity:0}
+.sizes span{display:grid;place-items:center;min-width:48px;min-height:48px;border:1px solid var(--line);font:400 14px var(--mono);cursor:pointer}
+.sizes input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sizes input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+.err{color:var(--ink);border-left:2px solid var(--ink);padding-left:10px;margin-bottom:12px;font-size:14px}
+.done{display:none;border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  h1 .line>span{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Menelki, accueil">MENELKI</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap" aria-labelledby="t">
+    <div class="hero-top mono muted"><span>Drop 01</span><span id="count-label">3 pièces</span></div>
+    <div>
+      <h1 id="t"><span class="line"><span>Le drop</span></span><span class="line"><span>arrive</span></span></h1>
+      <div class="stage" aria-hidden="false">
+        <!-- Remplace ce bloc par : <img src="img/hero.webp" alt="Nom du produit" width="800" height="800"> -->
+        <div class="slot mono muted" role="img" aria-label="Emplacement de la photo du produit vedette">Photo produit<br>WebP · fond uni</div>
+        <div class="shadow"></div>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <div>
+        <p class="mono muted">Ouverture</p>
+        <p class="timer" id="timer" aria-live="off">--:--:--</p>
+      </div>
+      <a class="down mono" href="#pieces">Voir les pièces</a>
+    </div>
+  </section>
+
+  <section id="pieces" class="wrap" aria-label="Pièces du drop"></section>
+
+  <section class="wrap assure mono muted" aria-label="Infos pratiques" id="assure"></section>
+
+  <section class="wrap brand">
+    <p>Peu de pièces. Un rendez-vous. Reviens au prochain drop.</p>
+    <button class="share mono" id="share" type="button">Partager le drop</button>
+  </section>
+</main>
+
+<footer class="wrap mono muted">
+  <a id="wa-link" href="#">Écrire sur WhatsApp</a>
+  <span>© Menelki</span>
+</footer>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-head">
+    <div><p class="mono muted" id="sheet-num"></p><h3 id="sheet-title"></h3><p class="mono muted" id="sheet-price"></p></div>
+    <button class="close mono" type="button" id="close" aria-label="Fermer">Fermer</button>
+  </div>
+  <form id="order" novalidate>
+    <p class="mono muted" style="margin-bottom:8px">Taille</p>
+    <div class="sizes" id="sizes" role="radiogroup" aria-label="Taille"></div>
+    <label><span class="mono muted">Prénom</span><input type="text" name="prenom" autocomplete="given-name" required></label>
+    <label><span class="mono muted">Numéro WhatsApp</span><input type="tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00" required></label>
+    <label><span class="mono muted">Ville</span><input type="text" name="ville" autocomplete="address-level2" required></label>
+    <label><span class="mono muted">Quartier et point de repère</span><input type="text" name="repere" placeholder="Ex. derrière la pharmacie…" required></label>
+    <p class="mono muted" style="margin-bottom:14px">Paiement à la livraison</p>
+    <p class="err" id="err" role="alert" hidden></p>
+    <button class="btn" type="submit">Commander</button>
+  </form>
+  <div class="done" id="done" role="status"></div>
+</dialog>
+
+<script>
+/* ===== À MODIFIER ===== */
+const CONFIG = {
+  whatsapp: "225XXXXXXXXXX",          // numéro de la boutique, format international sans + (ex. 2250700000000)
+  dropDate: null,                      // ex. "2026-12-20T18:00:00+00:00" ; null = « Date à annoncer » (n'invente pas de date)
+  dropLabel: "Drop 01",
+  assure: ["Paiement à la livraison", "Confirmation par WhatsApp avant l'envoi", "Mobile money bientôt"],
+  pieces: [
+    // price : nombre en FCFA, ou null tant que le prix n'est pas fixé. image : chemin WebP ou "".
+    { name: "Modèle 01", price: null, sizes: ["S","M","L","XL"], image: "" },
+    { name: "Modèle 02", price: null, sizes: ["S","M","L","XL"], image: "" },
+    { name: "Modèle 03", price: null, sizes: ["S","M","L","XL"], image: "" }
+  ]
+};
+/* ======================= */
+
+const $ = (s, r=document) => r.querySelector(s);
+const fcfa = n => n.toLocaleString("fr-FR").replace(/\s/g, "\u202F") + "\u00A0FCFA";
+const pad = n => String(n).padStart(2, "0");
+const state = { piece: null };
+
+/* Pièces */
+const list = $("#pieces");
+CONFIG.pieces.forEach((p, i) => {
+  const art = document.createElement("article");
+  art.className = "piece";
+  const visual = p.image
+    ? `<div class="slot"><img src="${p.image}" alt="${p.name}" loading="lazy" width="800" height="800"></div>`
+    : `<div class="slot mono muted" role="img" aria-label="Emplacement de la photo de ${p.name}">Photo produit<br>${pad(i+1)}</div>`;
+  art.innerHTML = `${visual}
+    <div class="info">
+      <div class="meta mono muted"><span>${pad(i+1)} / ${pad(CONFIG.pieces.length)}</span><span>${p.price ? fcfa(p.price) : "Prix bientôt"}</span></div>
+      <h2>${p.name}</h2>
+      <button class="btn" type="button" data-i="${i}">Commander</button>
+    </div>`;
+  list.appendChild(art);
+});
+$("#count-label").textContent = CONFIG.pieces.length + " pièces";
+$("#assure").innerHTML = CONFIG.assure.map(t => `<span>${t}</span>`).join("");
+
+/* Compte à rebours (date réelle uniquement) */
+const timer = $("#timer");
+(function(){
+  if (!CONFIG.dropDate || isNaN(Date.parse(CONFIG.dropDate))) { timer.textContent = "Date à annoncer"; timer.style.fontSize = "18px"; return; }
+  const target = Date.parse(CONFIG.dropDate);
+  (function tick(){
+    const d = target - Date.now();
+    if (d <= 0) { timer.textContent = "Drop en ligne"; return; }
+    const days = Math.floor(d / 864e5), h = Math.floor(d % 864e5 / 36e5), m = Math.floor(d % 36e5 / 6e4), s = Math.floor(d % 6e4 / 1e3);
+    timer.textContent = (days ? days + "j " : "") + pad(h) + ":" + pad(m) + ":" + pad(s);
+    setTimeout(tick, 1000);
+  })();
+})();
+
+/* Fiche de commande */
+const sheet = $("#sheet"), form = $("#order"), err = $("#err"), done = $("#done");
+list.addEventListener("click", e => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  const i = +b.dataset.i, p = CONFIG.pieces[i];
+  state.piece = p;
+  $("#sheet-num").textContent = pad(i+1) + " / " + pad(CONFIG.pieces.length);
+  $("#sheet-title").textContent = p.name;
+  $("#sheet-price").textContent = p.price ? fcfa(p.price) + " + livraison" : "Prix confirmé sur WhatsApp";
+  $("#sizes").innerHTML = p.sizes.map((s, k) => `<label><input type="radio" name="taille" value="${s}" ${k===0?"checked":""}><span>${s}</span></label>`).join("");
+  err.hidden = true; done.style.display = "none"; form.style.display = "";
+  sheet.showModal ? sheet.showModal() : sheet.setAttribute("open", "");
+});
+$("#close").addEventListener("click", () => sheet.close ? sheet.close() : sheet.removeAttribute("open"));
+sheet.addEventListener("click", e => { if (e.target === sheet) sheet.close(); });
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(form), p = state.piece;
+  const prenom = (f.get("prenom")||"").trim(), tel = (f.get("tel")||"").trim(), ville = (f.get("ville")||"").trim(), repere = (f.get("repere")||"").trim(), taille = f.get("taille");
+  if (!prenom || tel.replace(/\D/g,"").length < 8 || !ville || !repere) {
+    err.textContent = "Remplis ton prénom, ton numéro WhatsApp (8 chiffres minimum), ta ville et ton quartier."; err.hidden = false; return;
+  }
+  if (/X/.test(CONFIG.whatsapp)) { err.textContent = "Le numéro WhatsApp de la boutique n'est pas encore configuré dans le code."; err.hidden = false; return; }
+  err.hidden = true;
+  const msg = [
+    "Salut Menelki, je commande :",
+    p.name + ", taille " + taille + (p.price ? ", " + fcfa(p.price) : ""),
+    "Prénom : " + prenom,
+    "WhatsApp : " + tel,
+    "Livraison : " + ville + ", " + repere,
+    "Paiement : à la livraison"
+  ].join("\n");
+  /* Étape suivante : enregistrer aussi la commande dans Supabase (table orders, clé publique, RLS insertion seule). */
+  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  form.style.display = "none";
+  done.style.display = "block";
+  done.textContent = "C’est bon " + prenom + ". Envoie le message WhatsApp qui vient de s’ouvrir : on te répond pour confirmer ta commande.";
+});
+
+/* WhatsApp et partage */
+const wa = !/X/.test(CONFIG.whatsapp) ? "https://wa.me/" + CONFIG.whatsapp : "#";
+$("#wa-link").href = wa;
+$("#share").addEventListener("click", async () => {
+  const data = { title: "Menelki", text: "Regarde le drop Menelki :", url: location.href };
+  try { if (navigator.share) { await navigator.share(data); return; } } catch(e){ return; }
+  window.open("https://wa.me/?text=" + encodeURIComponent(data.text + " " + data.url), "_blank", "noopener");
+});
+</script>
+</body>
+</html>
