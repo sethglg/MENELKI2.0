@@ -1,4 +1,4 @@
--- Menelki : table des commandes (à exécuter une fois dans Supabase > SQL Editor)
+-- Menelki : table des commandes
 
 create table if not exists public.orders (
   id           uuid primary key default gen_random_uuid(),
@@ -15,7 +15,6 @@ create table if not exists public.orders (
   code_parrainage text
 );
 
--- Sécurité : le public peut seulement AJOUTER une commande, jamais lire ni modifier.
 alter table public.orders enable row level security;
 
 drop policy if exists "orders_insert_public" on public.orders;
@@ -32,7 +31,3 @@ create policy "orders_insert_public" on public.orders
   );
 
 grant insert on public.orders to anon;
-
--- Tu lis et gères les commandes depuis le tableau de bord Supabase (Table Editor),
--- connecté à ton compte. Aucune politique de lecture n'est ouverte au public.
--- Statuts à utiliser : nouvelle, confirmée, payée, expédiée, livrée, refusée, annulée.
