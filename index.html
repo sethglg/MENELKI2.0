@@ -4,9 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Menelki — Drop 01</title>
-<meta name="description" content="Streetwear et tendances. Pièces limitées, un rendez-vous à chaque drop.">
+<meta name="description" content="Streetwear pour la jeunesse. Pièces limitées, un seul rendez-vous à chaque drop.">
+<meta name="theme-color" content="#F4F2EE">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MENELKI">
 <meta property="og:title" content="Menelki — Drop 01">
 <meta property="og:description" content="Pièces limitées. Reviens au prochain drop.">
+<meta property="og:locale" content="fr_FR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -22,7 +27,7 @@
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--text);transition:background .4s var(--ease),color .4s var(--ease)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--text)}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -30,40 +35,56 @@ button{font:inherit;color:inherit;cursor:pointer}
 .muted{color:var(--muted)}
 .wrap{padding:0 20px;max-width:1100px;margin:0 auto}
 
-/* barre du haut */
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px}
 .logo{font:800 20px/1 var(--display);font-stretch:125%;letter-spacing:-.02em;text-decoration:none}
 
-/* hero */
-.hero{min-height:calc(100svh - 56px);display:grid;grid-template-rows:auto 1fr auto;padding:20px 0 28px}
-.hero-top{display:flex;justify-content:space-between}
-h1{font:800 clamp(64px,22vw,220px)/.82 var(--display);font-stretch:125%;letter-spacing:-.045em;text-transform:uppercase}
+/* entrée */
+.intro{padding:24px 0 8px}
+.intro-top{display:flex;justify-content:space-between;margin-bottom:14px}
+h1{font:800 clamp(56px,19vw,180px)/.84 var(--display);font-stretch:125%;letter-spacing:-.045em;text-transform:uppercase}
 h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
 h1 .line>span{display:block;transform:translateY(105%);animation:rise .6s var(--ease) forwards}
 h1 .line:nth-child(2)>span{animation-delay:90ms}
 @keyframes rise{to{transform:none}}
-.stage{display:grid;place-items:center;align-content:center;gap:14px;padding:28px 0}
-.slot{width:min(66vw,420px);aspect-ratio:1;border:1px dashed var(--line);display:grid;place-items:center;text-align:center;padding:16px;animation:float 6s ease-in-out infinite}
-.slot img{width:100%;height:100%;object-fit:contain}
-.shadow{width:42%;height:16px;border-radius:50%;background:var(--ink);opacity:.18;filter:blur(14px);animation:shadow 6s ease-in-out infinite}
+.timer-row{display:flex;justify-content:space-between;align-items:end;margin-top:18px}
+.timer{font:400 clamp(20px,5.5vw,30px)/1 var(--mono);letter-spacing:-.02em}
+
+/* carrousel */
+.car{border-top:1px solid var(--line);margin-top:20px;padding:16px 0 28px;display:grid;gap:14px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{background:none;border:0;border-bottom:1px solid transparent;min-height:44px;padding:0 10px;white-space:nowrap}
+.chip[aria-pressed="true"]{border-bottom-color:var(--ink)}
+.stage{position:relative;display:grid;place-items:center;min-height:min(78vw,400px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.item{width:min(72vw,400px);aspect-ratio:1;display:grid;place-items:center;text-align:center;animation:float 6s ease-in-out infinite;transition:opacity .28s var(--ease),filter .28s var(--ease),transform .28s var(--ease)}
+.item.ph{border:1px dashed var(--line)}
+.item img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.shade{position:absolute;bottom:6%;width:40%;height:16px;border-radius:50%;background:var(--ink);opacity:.18;filter:blur(14px);animation:shadow 6s ease-in-out infinite}
+.stage.swap .item{opacity:0;filter:blur(10px);transform:scale(.95)}
 @keyframes float{50%{transform:translateY(-14px)}}
 @keyframes shadow{50%{transform:scale(.8);opacity:.1}}
-.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:16px}
-.timer{font:400 clamp(22px,6vw,34px)/1 var(--mono);letter-spacing:-.02em}
-.down{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid var(--ink)}
-
-/* produits */
-.piece{border-top:1px solid var(--line);padding:36px 0 44px;display:grid;gap:18px}
-.piece .slot{width:100%;max-width:520px;animation:none;justify-self:center}
-.piece h2{font:800 clamp(40px,12vw,96px)/.9 var(--display);font-stretch:125%;letter-spacing:-.04em;text-transform:uppercase}
+.info{display:grid;gap:14px}
 .meta{display:flex;justify-content:space-between}
-.btn{min-height:52px;padding:0 28px;border:1px solid var(--ink);background:var(--accent);color:var(--on-accent);font:700 16px var(--text);width:100%;max-width:520px;transition:transform .2s var(--ease)}
+.name{font:800 clamp(40px,12vw,96px)/.9 var(--display);font-stretch:125%;letter-spacing:-.04em;text-transform:uppercase;overflow-wrap:anywhere}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.sz{min-height:48px;border:1px solid var(--line);background:none;font:400 14px var(--mono)}
+.sz[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{min-height:52px;padding:0 28px;border:1px solid var(--ink);background:var(--accent);color:var(--on-accent);font:700 16px var(--text);width:100%;transition:transform .2s var(--ease)}
 .btn:active{transform:scale(.98)}
-.btn[disabled]{opacity:.5}
-@media(min-width:760px){.piece{grid-template-columns:1fr 1fr;align-items:center;gap:40px}.piece .info{display:grid;gap:18px}.btn{width:auto}}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.nav button{background:none;border:0;min-height:44px;min-width:64px}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:4px 0;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.th{flex:0 0 64px;height:64px;border:1px solid var(--line);background:none;padding:4px;display:grid;place-items:center;font:400 11px var(--mono)}
+.th img{width:100%;height:100%;object-fit:contain}
+.th[aria-current="true"]{border-color:var(--ink)}
+@media(min-width:760px){
+  .car{grid-template-columns:1.1fr 1fr;column-gap:40px;align-items:center}
+  .car>.chips,.car>.nav,.car>.thumbs{grid-column:1/-1}
+  .btn{width:auto;min-width:240px}
+}
 
-/* réassurance et marque */
 .assure{border-top:1px solid var(--line);padding:28px 0;display:grid;gap:8px}
 .brand{padding:72px 0;max-width:720px}
 .brand p{font:800 clamp(30px,8vw,56px)/1 var(--display);font-stretch:112%;letter-spacing:-.035em}
@@ -82,13 +103,13 @@ dialog[open]{animation:sheet .35s var(--ease)}
 label{display:grid;gap:6px;margin-bottom:14px}
 input[type=text],input[type=tel]{background:transparent;border:1px solid var(--line);color:var(--ink);font:inherit;font-size:16px;min-height:48px;padding:0 12px;border-radius:0}
 input:focus{border-color:var(--ink);outline:0}
-.sizes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.sizes label{margin:0;display:block}
-.sizes input{position:absolute;opacity:0}
-.sizes span{display:grid;place-items:center;min-width:48px;min-height:48px;border:1px solid var(--line);font:400 14px var(--mono);cursor:pointer}
-.sizes input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.sizes input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
-.err{color:var(--ink);border-left:2px solid var(--ink);padding-left:10px;margin-bottom:12px;font-size:14px}
+.sheet-sizes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.sheet-sizes label{margin:0;display:block}
+.sheet-sizes input{position:absolute;opacity:0}
+.sheet-sizes span{display:grid;place-items:center;min-width:48px;min-height:48px;border:1px solid var(--line);font:400 14px var(--mono);cursor:pointer}
+.sheet-sizes input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sheet-sizes input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+.err{border-left:2px solid var(--ink);padding-left:10px;margin-bottom:12px;font-size:14px}
 .done{display:none;border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
 
 @media(prefers-reduced-motion:reduce){
@@ -106,31 +127,25 @@ input:focus{border-color:var(--ink);outline:0}
 </header>
 
 <main id="top">
-  <section class="hero wrap" aria-labelledby="t">
-    <div class="hero-top mono muted"><span>Drop 01</span><span id="count-label">3 pièces</span></div>
-    <div>
-      <h1 id="t"><span class="line"><span>Le drop</span></span><span class="line"><span>arrive</span></span></h1>
-      <div class="stage" aria-hidden="false">
-        <!-- Remplace ce bloc par : <img src="img/hero.webp" alt="Nom du produit" width="800" height="800"> -->
-        <div class="slot mono muted" role="img" aria-label="Emplacement de la photo du produit vedette">Photo produit<br>WebP · fond uni</div>
-        <div class="shadow"></div>
-      </div>
-    </div>
-    <div class="hero-bottom">
+  <section class="intro wrap" aria-labelledby="t">
+    <div class="intro-top mono muted"><span id="drop-label">Drop 01</span><span id="count-label"></span></div>
+    <h1 id="t"><span class="line"><span>Le drop</span></span><span class="line"><span>arrive</span></span></h1>
+    <div class="timer-row">
       <div>
         <p class="mono muted">Ouverture</p>
         <p class="timer" id="timer" aria-live="off">--:--:--</p>
       </div>
-      <a class="down mono" href="#pieces">Voir les pièces</a>
     </div>
   </section>
 
-  <section id="pieces" class="wrap" aria-label="Pièces du drop"></section>
+  <section id="pieces" class="wrap car" aria-label="Pièces du drop" aria-busy="true">
+    <p class="mono muted">Chargement…</p>
+  </section>
 
   <section class="wrap assure mono muted" aria-label="Infos pratiques" id="assure"></section>
 
   <section class="wrap brand">
-    <p>Peu de pièces. Un rendez-vous. Reviens au prochain drop.</p>
+    <p>Des pièces rares. Un seul rendez-vous. Toi et ta bande.</p>
     <button class="share mono" id="share" type="button">Partager le drop</button>
   </section>
 </main>
@@ -146,8 +161,8 @@ input:focus{border-color:var(--ink);outline:0}
     <button class="close mono" type="button" id="close" aria-label="Fermer">Fermer</button>
   </div>
   <form id="order" novalidate>
-    <p class="mono muted" style="margin-bottom:8px">Taille</p>
-    <div class="sizes" id="sizes" role="radiogroup" aria-label="Taille"></div>
+    <p class="mono muted" id="sheet-size-label" style="margin-bottom:8px">Taille</p>
+    <div class="sheet-sizes" id="sheet-sizes" role="radiogroup" aria-label="Taille"></div>
     <label><span class="mono muted">Prénom</span><input type="text" name="prenom" autocomplete="given-name" required></label>
     <label><span class="mono muted">Numéro WhatsApp</span><input type="tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00" required></label>
     <label><span class="mono muted">Ville</span><input type="text" name="ville" autocomplete="address-level2" required></label>
@@ -162,47 +177,33 @@ input:focus{border-color:var(--ink);outline:0}
 <script>
 /* ===== À MODIFIER ===== */
 const CONFIG = {
-  supabase: { url: "https://udonyijjsocceyhqqpmy.supabase.co", anonKey: "sb_publishable_S8awQnqO9cycA--9q3weWA_R-3qoodB" },  // optionnel : URL du projet et clé PUBLIQUE (anon). Jamais la clé service_role.
+  supabase: { url: "https://udonyijjsocceyhqqpmy.supabase.co", anonKey: "sb_publishable_S8awQnqO9cycA--9q3weWA_R-3qoodB" },
   whatsapp: "225XXXXXXXXXX",          // numéro de la boutique, format international sans + (ex. 2250700000000)
-  dropDate: null,                      // ex. "2026-12-20T18:00:00+00:00" ; null = « Date à annoncer » (n'invente pas de date)
+  dropDate: null,                      // ex. "2026-12-20T18:00:00+00:00" ; null = « Date à annoncer »
   dropLabel: "Drop 01",
   assure: ["Paiement à la livraison", "Confirmation par WhatsApp avant l'envoi", "Mobile money bientôt"],
-  pieces: [
-    // price : nombre en FCFA, ou null tant que le prix n'est pas fixé. image : chemin WebP ou "".
-    { name: "Modèle 01", price: null, sizes: ["S","M","L","XL"], image: "" },
-    { name: "Modèle 02", price: null, sizes: ["S","M","L","XL"], image: "" },
-    { name: "Modèle 03", price: null, sizes: ["S","M","L","XL"], image: "" }
+  // Utilisé seulement si la base produits ne répond pas
+  fallback: [
+    { nom: "Modèle 01", categorie: "vetements",  prix_fcfa: null, tailles: ["S","M","L","XL"], image_url: "" },
+    { nom: "Modèle 02", categorie: "chaussures", prix_fcfa: null, tailles: ["40","41","42","43","44"], image_url: "" },
+    { nom: "Modèle 03", categorie: "bracelets",  prix_fcfa: null, tailles: [], image_url: "" }
   ]
 };
+const CATEGORIES = { vetements: "Vêtements", chaussures: "Chaussures", bijoux: "Bijoux", bracelets: "Bracelets" };
 /* ======================= */
 
 const $ = (s, r=document) => r.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const fcfa = n => n.toLocaleString("fr-FR").replace(/\s/g, "\u202F") + "\u00A0FCFA";
 const pad = n => String(n).padStart(2, "0");
-const state = { piece: null };
+const safeImg = u => typeof u === "string" && /^https:\/\//.test(u) ? u : "";
 
-/* Pièces */
-const list = $("#pieces");
-CONFIG.pieces.forEach((p, i) => {
-  const art = document.createElement("article");
-  art.className = "piece";
-  const visual = p.image
-    ? `<div class="slot"><img src="${p.image}" alt="${p.name}" loading="lazy" width="800" height="800"></div>`
-    : `<div class="slot mono muted" role="img" aria-label="Emplacement de la photo de ${p.name}">Photo produit<br>${pad(i+1)}</div>`;
-  art.innerHTML = `${visual}
-    <div class="info">
-      <div class="meta mono muted"><span>${pad(i+1)} / ${pad(CONFIG.pieces.length)}</span><span>${p.price ? fcfa(p.price) : "Prix bientôt"}</span></div>
-      <h2>${p.name}</h2>
-      <button class="btn" type="button" data-i="${i}">Commander</button>
-    </div>`;
-  list.appendChild(art);
-});
-$("#count-label").textContent = CONFIG.pieces.length + " pièces";
-$("#assure").innerHTML = CONFIG.assure.map(t => `<span>${t}</span>`).join("");
+$("#drop-label").textContent = CONFIG.dropLabel;
+$("#assure").replaceChildren(...CONFIG.assure.map(t => el("span", "", t)));
 
-/* Compte à rebours (date réelle uniquement) */
-const timer = $("#timer");
+/* ---------- Compte à rebours (date réelle uniquement) ---------- */
 (function(){
+  const timer = $("#timer");
   if (!CONFIG.dropDate || isNaN(Date.parse(CONFIG.dropDate))) { timer.textContent = "Date à annoncer"; timer.style.fontSize = "18px"; return; }
   const target = Date.parse(CONFIG.dropDate);
   (function tick(){
@@ -214,8 +215,120 @@ const timer = $("#timer");
   })();
 })();
 
+/* ---------- Produits (Supabase, avec repli) ---------- */
+async function loadProducts(){
+  const { url, anonKey } = CONFIG.supabase || {};
+  if (!url || !anonKey) return CONFIG.fallback;
+  try {
+    const r = await fetch(url.replace(/\/$/, "") + "/rest/v1/products?select=nom,categorie,prix_fcfa,tailles,image_url,drop_numero&actif=eq.true&order=ordre.asc", {
+      headers: Object.assign({ apikey: anonKey }, anonKey.startsWith("eyJ") ? { Authorization: "Bearer " + anonKey } : {})
+    });
+    if (!r.ok) throw new Error(r.status);
+    const rows = await r.json();
+    return Array.isArray(rows) && rows.length ? rows : CONFIG.fallback;
+  } catch (e) { return CONFIG.fallback; }
+}
 
-/* Enregistrement de la commande (Supabase, insertion seule). N'empêche jamais la commande WhatsApp. */
+/* ---------- Carrousel ---------- */
+const root = $("#pieces");
+let all = [], list = [], idx = 0, size = null, cat = "all";
+
+function visual(p, cls){
+  const src = safeImg(p.image_url), box = el("div", cls + (src ? "" : " ph mono muted"));
+  if (src) { const i = el("img"); i.src = src; i.alt = p.nom; i.decoding = "async"; box.appendChild(i); }
+  else { box.setAttribute("role", "img"); box.setAttribute("aria-label", "Emplacement de la photo de " + p.nom); box.textContent = "Photo produit"; }
+  return box;
+}
+
+function build(){
+  root.replaceChildren();
+  root.setAttribute("aria-busy", "false");
+
+  const cats = [...new Set(all.map(p => p.categorie))];
+  const chips = el("div", "chips"); chips.id = "chips";
+  if (cats.length > 1) {
+    [["all", "Tout"], ...cats.map(c => [c, CATEGORIES[c] || c])].forEach(([k, label]) => {
+      const b = el("button", "chip mono", label); b.type = "button"; b.dataset.cat = k; b.setAttribute("aria-pressed", String(k === cat)); chips.appendChild(b);
+    });
+  }
+
+  const stage = el("div", "stage"); stage.id = "stage"; stage.tabIndex = 0; stage.setAttribute("aria-roledescription", "carrousel");
+  const info = el("div", "info"); info.id = "info";
+  const nav = el("div", "nav");
+  const prev = el("button", "mono", "Préc."); prev.type = "button"; prev.id = "prev"; prev.setAttribute("aria-label", "Produit précédent");
+  const count = el("span", "mono muted"); count.id = "count"; count.setAttribute("aria-live", "polite");
+  const next = el("button", "mono", "Suiv."); next.type = "button"; next.id = "next"; next.setAttribute("aria-label", "Produit suivant");
+  nav.append(prev, count, next);
+  const thumbs = el("div", "thumbs"); thumbs.id = "thumbs";
+  root.append(chips, stage, info, nav, thumbs);
+  filter();
+}
+
+function filter(){
+  list = cat === "all" ? all : all.filter(p => p.categorie === cat);
+  idx = 0; size = null;
+  $("#count-label").textContent = list.length + (list.length > 1 ? " pièces" : " pièce");
+  const thumbs = $("#thumbs");
+  thumbs.replaceChildren(...list.map((p, k) => {
+    const b = el("button", "th", ""); b.type = "button"; b.dataset.k = k; b.setAttribute("aria-label", p.nom);
+    const src = safeImg(p.image_url);
+    if (src) { const i = el("img"); i.src = src; i.alt = ""; i.loading = "lazy"; b.appendChild(i); } else b.textContent = pad(k + 1);
+    return b;
+  }));
+  $("#chips").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.cat === cat)));
+  render(false);
+}
+
+function render(animate = true){
+  const stage = $("#stage"), info = $("#info");
+  const draw = () => {
+    const p = list[idx]; if (!p) return;
+    stage.replaceChildren(visual(p, "item"), el("div", "shade"));
+    stage.querySelector(".shade").setAttribute("aria-hidden", "true");
+    const meta = el("div", "meta mono muted");
+    meta.append(el("span", "", pad(idx + 1) + " / " + pad(list.length)), el("span", "", p.prix_fcfa ? fcfa(p.prix_fcfa) : "Prix bientôt"));
+    const name = el("h2", "name", p.nom);
+    const parts = [meta, name];
+    if (p.tailles && p.tailles.length) {
+      const g = el("div", "sizes"); g.setAttribute("role", "group"); g.setAttribute("aria-label", "Taille");
+      p.tailles.forEach(t => { const b = el("button", "sz", t); b.type = "button"; b.dataset.s = t; b.setAttribute("aria-pressed", String(t === size)); g.appendChild(b); });
+      parts.push(g);
+    }
+    const order = el("button", "btn", "Commander"); order.type = "button"; order.id = "order-btn";
+    parts.push(order);
+    info.replaceChildren(...parts);
+    $("#count").textContent = pad(idx + 1) + " / " + pad(list.length);
+    $("#thumbs").querySelectorAll(".th").forEach((t, k) => t.setAttribute("aria-current", String(k === idx)));
+    const cur = $("#thumbs").querySelector('[aria-current="true"]'); if (cur) cur.scrollIntoView({ inline: "center", block: "nearest" });
+    stage.classList.remove("swap");
+  };
+  if (!animate) return draw();
+  stage.classList.add("swap");
+  setTimeout(draw, 220);
+}
+
+function go(n){ if (list.length < 2) return; idx = (n + list.length) % list.length; size = null; render(); }
+
+root.addEventListener("click", e => {
+  const t = e.target;
+  if (t.closest("#prev")) return go(idx - 1);
+  if (t.closest("#next")) return go(idx + 1);
+  const th = t.closest(".th"); if (th) return go(+th.dataset.k);
+  const ch = t.closest(".chip"); if (ch) { cat = ch.dataset.cat; return filter(); }
+  const sz = t.closest(".sz"); if (sz) { size = sz.dataset.s; $("#info").querySelectorAll(".sz").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === size))); return; }
+  if (t.closest("#order-btn")) return openSheet();
+});
+(function swipe(){
+  let x0 = null;
+  root.addEventListener("pointerdown", e => { if (e.target.closest("#stage")) x0 = e.clientX; });
+  root.addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 45) go(idx + (dx < 0 ? 1 : -1)); });
+  root.addEventListener("pointercancel", () => { x0 = null; });
+  root.addEventListener("keydown", e => { if (!e.target.closest("#stage")) return; if (e.key === "ArrowRight") go(idx + 1); if (e.key === "ArrowLeft") go(idx - 1); });
+})();
+
+loadProducts().then(rows => { all = rows; build(); });
+
+/* ---------- Enregistrement de la commande (Supabase, insertion seule) ---------- */
 function saveOrder(order){
   const { url, anonKey } = CONFIG.supabase || {};
   if (!url || !anonKey) return;
@@ -228,25 +341,28 @@ function saveOrder(order){
   } catch (e) {}
 }
 
-/* Fiche de commande */
+/* ---------- Fiche de commande ---------- */
 const sheet = $("#sheet"), form = $("#order"), err = $("#err"), done = $("#done");
-list.addEventListener("click", e => {
-  const b = e.target.closest("button[data-i]"); if (!b) return;
-  const i = +b.dataset.i, p = CONFIG.pieces[i];
-  state.piece = p;
-  $("#sheet-num").textContent = pad(i+1) + " / " + pad(CONFIG.pieces.length);
-  $("#sheet-title").textContent = p.name;
-  $("#sheet-price").textContent = p.price ? fcfa(p.price) + " + livraison" : "Prix confirmé sur WhatsApp";
-  $("#sizes").innerHTML = p.sizes.map((s, k) => `<label><input type="radio" name="taille" value="${s}" ${k===0?"checked":""}><span>${s}</span></label>`).join("");
+function openSheet(){
+  const p = list[idx]; if (!p) return;
+  $("#sheet-num").textContent = pad(idx + 1) + " / " + pad(list.length);
+  $("#sheet-title").textContent = p.nom;
+  $("#sheet-price").textContent = p.prix_fcfa ? fcfa(p.prix_fcfa) + " + livraison" : "Prix confirmé sur WhatsApp";
+  const has = p.tailles && p.tailles.length, box = $("#sheet-sizes");
+  $("#sheet-size-label").style.display = has ? "" : "none"; box.style.display = has ? "" : "none";
+  box.replaceChildren(...(has ? p.tailles : []).map((s, k) => {
+    const l = el("label"), i = el("input"); i.type = "radio"; i.name = "taille"; i.value = s; i.checked = size ? s === size : k === 0;
+    l.append(i, el("span", "", s)); return l;
+  }));
   err.hidden = true; done.style.display = "none"; form.style.display = "";
   sheet.showModal ? sheet.showModal() : sheet.setAttribute("open", "");
-});
+}
 $("#close").addEventListener("click", () => sheet.close ? sheet.close() : sheet.removeAttribute("open"));
 sheet.addEventListener("click", e => { if (e.target === sheet) sheet.close(); });
 
 form.addEventListener("submit", e => {
   e.preventDefault();
-  const f = new FormData(form), p = state.piece;
+  const f = new FormData(form), p = list[idx];
   const prenom = (f.get("prenom")||"").trim(), tel = (f.get("tel")||"").trim(), ville = (f.get("ville")||"").trim(), repere = (f.get("repere")||"").trim(), taille = f.get("taille");
   if (!prenom || tel.replace(/\D/g,"").length < 8 || !ville || !repere) {
     err.textContent = "Remplis ton prénom, ton numéro WhatsApp (8 chiffres minimum), ta ville et ton quartier."; err.hidden = false; return;
@@ -255,22 +371,21 @@ form.addEventListener("submit", e => {
   err.hidden = true;
   const msg = [
     "Salut Menelki, je commande :",
-    p.name + ", taille " + taille + (p.price ? ", " + fcfa(p.price) : ""),
+    p.nom + (taille ? ", taille " + taille : "") + (p.prix_fcfa ? ", " + fcfa(p.prix_fcfa) : ""),
     "Prénom : " + prenom,
     "WhatsApp : " + tel,
     "Livraison : " + ville + ", " + repere,
     "Paiement : à la livraison"
   ].join("\n");
-  saveOrder({ prenom, telephone: tel, ville, repere, piece: p.name, taille, prix_fcfa: p.price });
+  saveOrder({ prenom, telephone: tel, ville, repere, piece: p.nom, taille: taille || null, prix_fcfa: p.prix_fcfa });
   window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
   form.style.display = "none";
   done.style.display = "block";
   done.textContent = "C’est bon " + prenom + ". Envoie le message WhatsApp qui vient de s’ouvrir : on te répond pour confirmer ta commande.";
 });
 
-/* WhatsApp et partage */
-const wa = !/X/.test(CONFIG.whatsapp) ? "https://wa.me/" + CONFIG.whatsapp : "#";
-$("#wa-link").href = wa;
+/* ---------- WhatsApp et partage ---------- */
+$("#wa-link").href = !/X/.test(CONFIG.whatsapp) ? "https://wa.me/" + CONFIG.whatsapp : "#";
 $("#share").addEventListener("click", async () => {
   const data = { title: "Menelki", text: "Regarde le drop Menelki :", url: location.href };
   try { if (navigator.share) { await navigator.share(data); return; } } catch(e){ return; }
